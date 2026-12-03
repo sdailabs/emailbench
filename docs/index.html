@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Live IMAP 993 Benchmark for 6 Transactional Email APIs | EmailBench</title>
+  <meta name="description" content="Static publication summary of EmailBench's continuous IMAP TLS port 993 deliverability benchmark across Resend, Postmark, SMTP2GO, Mailtrap, Brevo, and MailerSend.">
+  <meta name="robots" content="index,follow">
+  <link rel="canonical" href="https://emailbench.dev/blog/imap-993-email-api-benchmark">
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --ink: #0f172a;
+      --muted: #475569;
+      --line: #e2e8f0;
+      --accent: #2563eb;
+      --green-bg: #ecfdf5;
+      --green-ink: #059669;
+      --green-border: rgba(16, 185, 129, 0.42);
+      --green-hover: #d1fae5;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: var(--sans);
+      color: var(--ink);
+      background: var(--bg);
+      line-height: 1.65;
+    }
+    .wrap {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 36px 20px 64px;
+    }
+    .eyebrow {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+    h1 {
+      font-size: clamp(26px, 4vw, 36px);
+      line-height: 1.2;
+      margin: 0 0 14px;
+      letter-spacing: -0.02em;
+    }
+    .lead {
+      font-size: 17px;
+      color: var(--muted);
+      margin: 0 0 22px;
+    }
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      padding: 10px 18px;
+      border-radius: 999px;
+      background: var(--green-bg);
+      color: var(--green-ink);
+      border: 1px solid var(--green-border);
+      font-weight: 600;
+      font-size: 14px;
+      text-decoration: none;
+    }
+    .btn-primary:hover {
+      background: var(--green-hover);
+      color: #065f46;
+    }
+    .btn-soft {
+      display: inline-flex;
+      align-items: center;
+      padding: 10px 16px;
+      border-radius: 999px;
+      background: var(--card);
+      color: var(--ink);
+      border: 1px solid var(--line);
+      font-weight: 500;
+      font-size: 14px;
+      text-decoration: none;
+    }
+    .btn-soft:hover { border-color: #cbd5e1; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 20px 22px;
+      margin-bottom: 24px;
+    }
+    .table-wrap { overflow-x: auto; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+    th, td {
+      padding: 10px 12px;
+      text-align: left;
+      border-bottom: 1px solid var(--line);
+      white-space: nowrap;
+    }
+    th {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: var(--muted);
+    }
+    td a { color: var(--accent); text-decoration: none; font-weight: 600; }
+    td a:hover { text-decoration: underline; }
+    h2 {
+      font-size: 20px;
+      margin: 26px 0 10px;
+    }
+    h3 {
+      font-size: 16px;
+      margin: 18px 0 6px;
+    }
+    p { margin: 0 0 12px; }
+    code {
+      font-family: var(--mono);
+      font-size: 0.9em;
+      background: #f1f5f9;
+      padding: 2px 6px;
+      border-radius: 5px;
+    }
+    pre {
+      margin: 12px 0 0;
+      padding: 14px 16px;
+      background: #0f172a;
+      color: #f8fafc;
+      border-radius: 10px;
+      overflow-x: auto;
+      font-family: var(--mono);
+      font-size: 13px;
+    }
+    .note {
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 12px;
+    }
+    footer {
+      margin-top: 36px;
+      padding-top: 18px;
+      border-top: 1px solid var(--line);
+      font-size: 13px;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    footer a { color: var(--accent); text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <span class="eyebrow">EmailBench Publication Summary</span>
+    <h1>I Built a Live IMAP 993 Benchmark for 6 Transactional Email APIs</h1>
+    <p class="lead">
+      Every transactional email API returns <code>200 OK</code> within milliseconds. EmailBench measures what actually happens next: whether messages land in Gmail Primary, Outlook Inbox, or Yahoo Bulk over real IMAP TLS port 993 seed mailboxes.
+    </p>
+
+    <div class="cta-row">
+      <a class="btn-primary" href="https://emailbench.dev/">Open Live Scoreboard on emailbench.dev &rarr;</a>
+      <a class="btn-soft" href="https://emailbench.dev/methodology">Methodology &amp; Wilson 95% CI</a>
+      <a class="btn-soft" href="https://emailbench.dev/blog/imap-993-email-api-benchmark">Read Full Article</a>
+    </div>
+
+    <section class="card">
+      <h2>Frozen Snapshot at Publication (2026-12-02 UTC, 73 Completed Probes)</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Provider</th>
+              <th>Overall Inbox</th>
+              <th>95% Wilson CI</th>
+              <th>Gmail Primary</th>
+              <th>Outlook / M365</th>
+              <th>Yahoo Mail</th>
+              <th>P50 Arrival</th>
+              <th>50k/mo Price</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><a href="https://emailbench.dev/providers/smtp2go">SMTP2GO</a></td><td><strong>72.2%</strong> (13/18)</td><td>49.1%–87.5%</td><td>91.7% (8.84s)</td><td>100.0% (13.24s)</td><td>0.0% (7.77s)</td><td>8.84s</td><td>$35</td></tr>
+            <tr><td><a href="https://emailbench.dev/providers/resend">Resend</a></td><td><strong>70.6%</strong> (12/17)</td><td>46.9%–86.7%</td><td>100.0% (0.75s)</td><td>100.0% (4.25s)</td><td>0.0% (1.46s)</td><td>1.07s</td><td>$20</td></tr>
+            <tr><td><a href="https://emailbench.dev/providers/brevo">Brevo</a></td><td><strong>66.7%</strong> (8/12)</td><td>39.1%–86.2%</td><td>100.0% (0.60s)</td><td>100.0% (5.62s)</td><td>0.0% (2.02s)</td><td>1.27s</td><td>$29</td></tr>
+            <tr><td><a href="https://emailbench.dev/providers/mailtrap">Mailtrap</a></td><td><strong>61.5%</strong> (8/13)</td><td>35.5%–82.3%</td><td>85.7% (0.39s)</td><td>100.0% (4.97s)</td><td>0.0% (0.76s)</td><td>0.76s</td><td>$30</td></tr>
+            <tr><td><a href="https://emailbench.dev/providers/mailersend">MailerSend</a></td><td><strong>50.0%</strong> (5/10)</td><td>23.7%–76.3%</td><td>50.0% (2.50s)</td><td>100.0% (7.85s)</td><td>0.0% (n/a)</td><td>4.77s</td><td>$35</td></tr>
+            <tr><td><a href="https://emailbench.dev/providers/postmark">Postmark</a></td><td><strong>33.3%</strong> (1/3)</td><td>6.2%–79.2%</td><td>100.0% (0s)</td><td>0.0% (4.60s)</td><td>0.0% (1.33s)</td><td>1.33s</td><td>$55</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">
+        This page hosts a static publication snapshot only. For live automated probe updates, Pareto Frontier charts, and raw telemetry, visit <a href="https://emailbench.dev/">emailbench.dev</a>.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>Three Key Findings</h2>
+      <h3>1. Yahoo's Cold-Sender Wall Hits Every Provider Equally</h3>
+      <p>Even with aligned SPF, DKIM, and DMARC on a fresh subdomain, all 6 providers scored 0.0% Primary Inbox on Yahoo Mail at publication—messages arrived in 0.76s to 7.77s median, routed directly to Yahoo's <code>Bulk</code> folder.</p>
+      <h3>2. Fast API Responses Do Not Equal Fast User Arrival</h3>
+      <p>Resend (169ms API) and Mailtrap (315ms API) delivered to Gmail Primary in 0.75s and 0.39s P50, whereas SMTP2GO led overall inbox placement (72.2%) at 8.84s median arrival (13.24s on Outlook).</p>
+      <h3>3. Pre-Send Rejections Need Separate Accounting</h3>
+      <p>Unapproved Postmark accounts return HTTP 422 before sending to external domains; EmailBench separates pre-send API rejections from ISP spam filtering so account-approval gates are never misreported as spam.</p>
+    </section>
+
+    <section class="card">
+      <h2>Query Live Rankings From Your Terminal</h2>
+      <p>Run the zero-dependency CLI to fetch live scores directly from <code>https://emailbench.dev/api/mcp</code>:</p>
+      <pre>npx emailbench
+npx emailbench resend
+npx emailbench compare resend postmark</pre>
+    </section>
+
+    <footer>
+      <a href="https://emailbench.dev/">Live Scoreboard</a>
+      <a href="https://emailbench.dev/methodology">Methodology</a>
+      <a href="https://emailbench.dev/blog/imap-993-email-api-benchmark">Full Benchmark Report</a>
+      <a href="https://emailbench.dev/api/mcp">MCP Endpoint</a>
+    </footer>
+  </main>
+</body>
+</html>
