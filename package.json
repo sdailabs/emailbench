@@ -1,0 +1,42 @@
+{
+  "name": "emailbench",
+  "version": "1.0.0",
+  "description": "CLI and static benchmark summary for EmailBench — live IMAP 993 transactional email deliverability & latency benchmarks (https://emailbench.dev)",
+  "type": "module",
+  "license": "MIT",
+  "bin": {
+    "emailbench": "./bin/emailbench.mjs"
+  },
+  "files": [
+    "bin/",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "homepage": "https://emailbench.dev",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/sdailabs/emailbench.git"
+  },
+  "bugs": {
+    "url": "https://github.com/sdailabs/emailbench/issues"
+  },
+  "keywords": [
+    "email",
+    "deliverability",
+    "imap",
+    "benchmark",
+    "resend",
+    "postmark",
+    "smtp2go",
+    "brevo",
+    "mailtrap",
+    "mailersend",
+    "cli",
+    "mcp"
+  ],
+  "scripts": {
+    "test": "node --test test/*.test.mjs"
+  }
+}
